@@ -1,0 +1,12 @@
+services:
+  producer-topic-csv:
+    build: ./producer-topic-csv
+    depends_on:
+      - kafka
+    environment:
+      KAFKA_TOPIC: real-time-LWD_MWD-topic
+      KAFKA_ACKS: all
+      KAFKA_RETRIES: 5
+      KAFKA_RETRY_BACKOFF_MS: 1000
+      KAFKA_BUFFER_MEMORY: 33554432
+      KAFKA_MAX_BLOCK_MS: 60000

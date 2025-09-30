@@ -1,0 +1,15 @@
+version: '3.8'
+
+# This file serves as the root orchestrator for your modular Kafka stack.
+# It doesn't define services directly but is used with CLI layering or a Makefile
+# to combine service-specific Compose files.
+
+# Example usage:
+# docker-compose -f docker-compose.yml \
+#                -f zookeeper/docker-compose.zookeeper.yml \
+#                -f kafka/docker-compose.kafka.yml \
+#                -f schema-registry/docker-compose.schema.yml \
+#                -f kafka-ui/docker-compose.ui.yml \
+#                -f producer-topic-csv/docker-compose.producer.yml \
+#                -f monitoring/docker-compose.monitoring.yml \
+#                up -d

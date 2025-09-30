@@ -1,0 +1,36 @@
+services:
+ kafka:
+    image: wurstmeister/kafka
+    depends_on:
+      - zookeeper  # Kafka requires Zookeeper to start
+    ports:
+      - "9092:9092"  # Kafka broker port
+      - "9999:9999"  # JMX monitoring port
+    environment:
+      kafka_BROKER_ID: 1  # Unique broker ID
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181  # Zookeeper connection string
+      KAFKA_ADVERTISED_HOST_NAME: kafka  # Hostname advertised to clients
+      KAFKA_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT1://KAFKA:29092  # Listener protocols
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT1://KAFKA:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT1:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT  # Protocol for broker-to-broker communication
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 2  # Replication factor for internal topics
+      KAFKA_MIN_INSYNC_REPLICAS: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'  # Automatically create topics when referenced
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_LOG_RETENTION_BYTES: 1073741824
+      KAFKA_JMX_PORT: 9999  # JMX port for monitoring
+
+ kafka2:
+    image: wurstmeister/kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9093:9092"  # Maps Kafka broker 2 to external port 9093
+    environment:
+      kafka_BROKER_ID: 2
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_HOST_NAME: kafka2
+      KAFKA_LISTENERS: PLAINTEXT://kafka2:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka2:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 2  # Higher replication for fault tolerance

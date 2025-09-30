@@ -1,0 +1,29 @@
+services:
+  # 📈 Kafka Exporter: Exposes Kafka metrics for Prometheus
+  kafka-exporter:
+    image: danielqsj/kafka-exporter:latest
+    ports:
+      - "9308:9308"  # Metrics endpoint
+    depends_on:
+      - kafka
+    environment:
+      KAFKA_SERVER: kafka:9092
+
+  # 📊 Prometheus: Time-series database for metrics
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"  # Prometheus dashboard
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml  # Custom config file
+
+  # 📉 Grafana: Visualization dashboard for Prometheus metrics
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"  # Grafana web UI
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_USER: admin  # Default admin credentials
+      GF_SECURITY_ADMIN_PASSWORD: admin
